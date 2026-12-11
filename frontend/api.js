@@ -1,4 +1,6 @@
-const API_BASE = "http://localhost:3001/api/v1";
+const API_BASE = window.location.hostname === "rbac-ducvuong29.netlify.app"
+  ? "https://rbac-api-t9hr.onrender.com/api/v1"
+  : "http://localhost:3001/api/v1";
 const TOKEN_KEY = "rbac.accessToken";
 const EXPIRED = "rbac:expired";
 const api = axios.create({ baseURL: API_BASE, timeout: 10000 });
