@@ -1,5 +1,11 @@
 const express = require("express");
 const cors = require("cors");
+const mongoose = require("mongoose");
+const authRouter = require("./auth");
+const users = require("./users");
+const { roles, permissions } = require("./roles");
+const { authenticate, prepareDatabase } = require("./rbac");
+const { fail, handleError } = require("./http");
 require("dotenv").config({ quiet: true });
 
 const app = express();
@@ -19,33 +25,40 @@ app.use(cors({
 app.use(express.json({ limit: "100kb" }));
 
 app.get("/health", (_req, res) => {
-  res.json({ status: "ok", stage: "starter" });
+  const healthy = mongoose.connection.readyState === 1;
+  res.status(healthy ? 200 : 503).json({ status: healthy ? "ok" : "unavailable" });
 });
 
-// Mount the assignment's API routers at /api/v1 here.
+const secret = process.env.JWT_SECRET;
+const expiresIn = Number(process.env.ACCESS_TOKEN_TTL ?? 3600);
+app.use("/api/v1", authRouter(secret, expiresIn));
+app.use("/api/v1/users", authenticate(secret), users);
+app.use("/api/v1/roles", authenticate(secret), roles);
+app.use("/api/v1/permissions", authenticate(secret), permissions);
 app.use((_req, res) => {
-  res.status(404).json({
-    error: { code: "ENDPOINT_NOT_FOUND", message: "Endpoint không tồn tại." }
-  });
+  fail(404, "ENDPOINT_NOT_FOUND", "Endpoint không tồn tại.");
 });
 
-app.use((err, _req, res, _next) => {
-  if (err.type === "entity.parse.failed") {
-    return res.status(400).json({
-      error: { code: "MALFORMED_JSON", message: "Body không phải JSON hợp lệ." }
-    });
+app.use(handleError);
+
+async function start() {
+  if (!process.env.MONGODB_URI || !secret || Buffer.byteLength(secret) < 32 ||
+      !Number.isInteger(expiresIn) || expiresIn < 1) {
+    console.error("Set MONGODB_URI, JWT_SECRET (at least 32 bytes) and a positive ACCESS_TOKEN_TTL.");
+    process.exitCode = 1;
+    return;
   }
-
-  if (err.type === "entity.too.large") {
-    return res.status(400).json({
-      error: { code: "VALIDATION_ERROR", message: "Body vượt quá dung lượng cho phép." }
-    });
+  try {
+    await mongoose.connect(process.env.MONGODB_URI, { serverSelectionTimeoutMS: 10000 });
+    await prepareDatabase();
+  } catch (error) {
+    console.error("Database startup failed.", error.name);
+    await mongoose.disconnect();
+    process.exitCode = 1;
+    return;
   }
+  const port = Number(process.env.PORT || 3001);
+  app.listen(port, "0.0.0.0", () => console.log("RBAC API listening on port", port));
+}
 
-  res.status(500).json({
-    error: { code: "INTERNAL_ERROR", message: "Lỗi phía máy chủ." }
-  });
-});
-
-const port = process.env.PORT || 3001;
-app.listen(port, "0.0.0.0", () => console.log(`RBAC starter listening on port ${port}`));
+void start();

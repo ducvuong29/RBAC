@@ -26,7 +26,7 @@ Xây dựng một ứng dụng fullstack để quản lý tài khoản theo quy�
 - Node.js, Express, MongoDB, Mongoose, bcryptjs và jsonwebtoken. Frontend dùng React CDN, Axios, HTML và CSS. Dùng async/await trong cả hai phần.
 - Backend tra quyền từ CSDL cho từng request. Mọi kiểm tra quyền dựa trên permission. UI dùng cùng mã permission để điều khiển hiển thị.
 - Giữ đúng URI, tên trường, mã HTTP và định dạng JSON mô tả trong [hợp đồng](contracts.md).
-- Trang 4 của đề yêu cầu sinh viên tự viết ứng dụng, được dùng AI để hỏi lỗi, khái niệm hoặc cú pháp. Mã khởi tạo trong repo chỉ cung cấp kiểm tra kết nối.
+- Trang 4 của đề yêu cầu sinh viên tự viết ứng dụng, được dùng AI để hỏi lỗi, khái niệm hoặc cú pháp.
 - Dữ liệu nộp dùng họ tên và email đúng theo trang 27 của đề. Tài khoản kiểm thử trên môi trường công khai cần dùng dữ liệu demo và cấu hình riêng.
 
 ## Ngoài phạm vi bắt buộc

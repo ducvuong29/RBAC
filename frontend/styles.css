@@ -1,0 +1,97 @@
+:root {
+  color-scheme: light;
+  --ink: #183132;
+  --muted: #526868;
+  --paper: #f2f6f3;
+  --line: #d4dfd9;
+  --accent: #17624f;
+  --deep: #123b35;
+  --danger: #9e292e;
+  font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(1.2rem, 2.8vw, 1.65rem); letter-spacing: -.035em; }
+h2 { font-size: 1.35rem; letter-spacing: -.025em; }
+button, input, select { font: inherit; }
+button, input:not([type="checkbox"]), select { min-height: 40px; border: 1px solid var(--line); border-radius: .35rem; }
+button, select { padding: .45rem .75rem; }
+button { color: var(--deep); background: #fff; font-weight: 600; cursor: pointer; }
+button:hover:not(:disabled) { background: #e7f1ea; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button.primary, button.danger-button { color: #fff; background: var(--accent); border-color: transparent; }
+button.primary:hover:not(:disabled) { background: var(--deep); }
+button.danger-button { background: var(--danger); }
+button.danger-button:hover:not(:disabled) { background: #751e24; }
+button.danger-link { color: var(--danger); }
+:focus-visible { outline: 3px solid #2c856d; outline-offset: 2px; }
+input:not([type="checkbox"]) { width: 100%; padding: .48rem .65rem; color: var(--ink); background: #fff; }
+select { width: max-content; max-width: 100%; color: var(--ink); background: #fff; }
+fieldset { margin: 0; border: 1px solid var(--line); border-radius: .35rem; }
+legend { font-weight: 650; }
+.topbar { color: #fff; background: var(--deep); }
+.topbar-inner, .workspace { width: min(1280px, 100%); margin-inline: auto; padding-inline: clamp(1rem, 4vw, 3rem); }
+.topbar-inner { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1.15rem; }
+.account { display: flex; align-items: center; gap: .8rem; }
+.account span { display: block; color: #c6e3d9; font-size: .8rem; }
+.account button { white-space: nowrap; }
+.account-roles { padding-top: 1.2rem; margin-bottom: .65rem; }
+.workspace { padding-bottom: 2rem; }
+.tabs { display: flex; flex-wrap: wrap; gap: .15rem; margin: 0 0 1.5rem; border-bottom: 1px solid var(--line); }
+.tabs button { border: 0; border-radius: 0; border-bottom: 3px solid transparent; background: transparent; padding-inline: .9rem; }
+.tabs button.selected { border-bottom-color: var(--accent); color: var(--accent); }
+.section-heading { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: 1rem; }
+.filters { display: flex; flex-wrap: wrap; align-items: end; gap: .8rem; margin: 0 0 .9rem; }
+.filters label, .field { display: grid; gap: .25rem; font-size: .9rem; font-weight: 600; }
+.filters label:first-child { flex: 1 1 240px; max-width: 26rem; }
+.table-wrap { overflow-x: auto; background: white; border: 1px solid var(--line); border-radius: .4rem; }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: .9rem; }
+th, td { padding: .8rem .75rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+thead th { background: #e3eee8; white-space: nowrap; }
+tbody tr:last-child > * { border-bottom: 0; }
+tbody tr:hover { background: #f7faf8; }
+td.ordinal { font-variant-numeric: tabular-nums; }
+.actions, .badges { display: flex; flex-wrap: wrap; gap: .3rem; }
+.actions { min-width: max-content; }
+.actions button { min-height: 34px; padding: .3rem .55rem; font-size: .83rem; }
+.badge { display: inline-block; padding: .15rem .47rem; border-radius: .25rem; color: var(--deep); background: #ecf1ef; font-size: .78rem; }
+.badge.active { color: #175336; background: #def1e4; }
+.badge.locked { color: var(--danger); background: #f7e2e3; }
+.badge.system { color: #594114; background: #f5ebcf; }
+.code { font-family: "Cascadia Mono", Consolas, monospace; }
+.muted, .self, small { color: var(--muted); }
+.table-description { display: block; font-weight: normal; }
+.pagination, .page-nav, .pagination label { display: flex; align-items: center; gap: .6rem; }
+.pagination { flex-wrap: wrap; padding-block: .9rem; font-size: .88rem; }
+.page-nav { margin-inline-start: auto; }
+.profile { display: grid; grid-template-columns: max-content 1fr; max-width: 44rem; margin: 1rem 0; padding: 1.1rem; gap: 1rem 1.5rem; background: white; border: 1px solid var(--line); border-radius: .4rem; }
+.profile dt { font-weight: 650; }
+.profile dd { margin: 0; overflow-wrap: anywhere; }
+.login { width: min(440px, calc(100% - 2rem)); margin: clamp(2rem, 12vh, 8rem) auto; border: 1px solid var(--line); border-radius: .55rem; overflow: hidden; background: #fff; }
+.login-header { color: #fff; background: var(--deep); padding: 1.4rem 1.5rem; }
+.login form { padding: 1.4rem 1.5rem; }
+.login form > button { justify-self: start; }
+form { display: grid; gap: .9rem; }
+.field-error { color: var(--danger); font-size: .85rem; font-weight: 600; }
+dialog { width: min(460px, 95%); max-height: 90dvh; padding: 1.15rem; border: 1px solid var(--line); border-radius: .55rem; color: var(--ink); box-shadow: 0 12px 50px #123b3540; }
+dialog::backdrop { background: #132d2dcc; }
+.dialog-heading { display: flex; gap: 1rem; align-items: center; justify-content: space-between; margin-bottom: .9rem; }
+.icon-button { min-width: 40px; padding: 0; font-size: 1.4rem; }
+.form-actions { display: flex; justify-content: flex-end; gap: .6rem; }
+.check { display: flex; align-items: flex-start; gap: .5rem; padding: .3rem 0; min-height: 36px; }
+.check input { margin-top: .35rem; accent-color: var(--accent); }
+.check-note { display: block; }
+.toast { position: fixed; bottom: 1rem; right: 1rem; max-width: min(360px, calc(100% - 2rem)); z-index: 1; padding: .7rem .9rem; color: white; border-radius: .35rem; }
+.toast.success { background: var(--accent); }
+.toast.error { background: var(--danger); }
+@media (max-width: 768px) {
+  .topbar-inner, .account { flex-wrap: wrap; }
+  .account { width: 100%; justify-content: space-between; }
+  table { font-size: .83rem; }
+  th, td { padding: .65rem; }
+  button, .actions button, .check, input:not([type="checkbox"]), select { min-height: 44px; }
+  .icon-button { min-width: 44px; }
+  .profile { grid-template-columns: 1fr; gap: .3rem; }
+  .profile dd { margin: 0 0 .55rem; }
+}

@@ -3,20 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RBAC | Kiểm tra kết nối</title>
-  <script defer src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/axios@1.22.0/dist/axios.min.js"></script>
-  <script defer src="app.js"></script>
-  <style>
-    body { margin: 0; padding: 2rem 1rem; color: #192437; background: #f3f6fa; font: 16px/1.6 system-ui, sans-serif; }
-    main { max-width: 32rem; margin: 4vh auto; padding: 1.5rem; background: white; border: 1px solid #dce3ed; border-radius: .6rem; }
-    h1, p { margin: 0 0 .8rem; }
-    button { min-height: 44px; padding: .5rem 1rem; color: white; background: #194593; border: 0; border-radius: .3rem; font: inherit; cursor: pointer; }
-    button:disabled { opacity: .65; cursor: wait; }
-  </style>
+  <title>Quản lý người dùng và phân quyền</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div id="root"></div>
+  <noscript>Cần bật JavaScript để sử dụng ứng dụng.</noscript>
+  <script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/axios@1.22.0/dist/axios.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.26.10/babel.min.js"></script>
+  <script src="api.js"></script>
+  <script type="text/babel" data-presets="react" src="app.jsx"></script>
 </body>
 </html>
